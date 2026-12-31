@@ -1,0 +1,2 @@
+few-shot learning 
+direct a model to a new task by including input/output examples in the prompt, the model picks up pattern from examples

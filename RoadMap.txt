@@ -1,0 +1,52 @@
+# 3-Day LLM Engineering & Full-Stack Learning Plan
+
+---
+
+## Day 1: APIs, Prompting, Tool Calling & Security
+
+### Daytime Study & Build
+1. **API & Chat Loop (1–2 hours):** Read the OpenAI GPT API Quickstart or Anthropic Claude API Guide. Focus strictly on authentication, the messages array (`system`, `user`, `assistant`), and streaming responses.
+2. **Core Prompting (1 hour):** Practice zero-shot, few-shot, and chain-of-thought prompting directly in your script to enforce reliable JSON or structured outputs.
+3. **Tool Calling Basics (1–2 hours):** Follow the function/tool-calling guide in your chosen API docs to give the model access to one simple Python function (e.g., a calculator or local file reader).
+4. **Essential Security (30 mins):** Read the OWASP Prompt Injection Guide to learn how untrusted user input hijacks system prompts and how to isolate user data using clear delimiters.
+
+### Today's Deliverables
+* **Build Deliverable:** A working Python CLI Q&A chatbot that maintains conversation history, enforces a strict system prompt, calls at least one custom tool, and wraps user input to mitigate prompt injection.
+* **Full-Stack & Linux Exercise (30 mins):** Initialize a clean Git repository from your Linux terminal (`mkdir`, `git init`), create a virtual environment (`python3 -m venv venv`), store your API keys in a `.env` file, add `.env` and `venv/` to `.gitignore`, and verify tracked files with `git status`.
+
+### Evening Wind-Down Reading (Low-Stress / No Code)
+* **Visual Refresher:** Read *The Illustrated Transformer* by Jay Alammar to map transformer concepts you already know onto modern GPT/Claude architectures without writing any code.
+* **Conceptual Security Read:** Read *Red Teaming LLMs* on the Anthropic Blog to see real-world stories of how researchers test model boundaries and find jailbreaks.
+
+---
+
+## Day 2: Retrieval-Augmented Generation (RAG) & API Exposure
+
+### Daytime Study & Build
+1. **Embeddings & Vector Basics (1 hour):** Read the OpenAI Embeddings Guide or Hugging Face embeddings docs. Focus strictly on text chunking (chunk size and overlap), converting text to vectors, and cosine similarity search.
+2. **Vector Store Setup (1 hour):** Read the ChromaDB Quickstart or PostgreSQL `pgvector` documentation to learn how to persist embeddings locally and query the top-$k$ most relevant chunks.
+3. **Build a Local RAG Pipeline (2 hours):** Write a Python script that ingests a folder of your own markdown notes or PDFs, stores their embeddings, retrieves the top 3 relevant chunks for a user query, and passes them into your Day 1 LLM to answer strictly from the provided context.
+4. **Retrieval Quality Check (30 mins):** Skim Cohere's *RAG Best Practices* to understand the difference between retrieval recall (finding the right chunk) and generation quality (avoiding hallucinations), plus why hybrid search (keyword + vector) fixes exact-match failures.
+
+### Today's Deliverables
+* **Build Deliverable:** A working "Chat with Docs" RAG script tested against at least 10 tricky questions from your own notes.
+* **Full-Stack & Linux Exercise (45 mins):** Wrap your RAG query function in a FastAPI `POST /ask` endpoint using Pydantic schemas for request/response validation. Launch Uvicorn in one terminal tab and test the endpoint from a second tab using a `curl` POST command with a JSON payload.
+
+### Evening Wind-Down Reading (Low-Stress / No Code)
+* **Production Risk Overview:** Read *Google’s Responsible AI Practices* or *DeepMind’s AI Security & Safety* overview to understand hallucination, bias, and failure modes in deployed AI systems.
+
+---
+
+## Day 3: Open-Source LLMs, Quantization & Evaluation
+
+### Daytime Study & Build
+1. **Open-Source Ecosystem & Tokenizers (1–1.5 hours):** Read Chapters 1 and 2 of the Hugging Face Transformers Course. Focus strictly on how tokenizers split text into IDs and how open-weights models (like Llama or Mistral) are loaded via Hugging Face.
+2. **Quantization & Inference Mechanics (45 mins):** Read the Hugging Face Quantization overview to understand how 4-bit and 8-bit quantization shrink model weights so large models fit into limited RAM/VRAM without major accuracy loss.
+3. **Model Evaluation Benchmark (2 hours):** Write an evaluation script that runs the exact same 5 test prompts (summarization, strict JSON extraction, multi-step reasoning, code explanation, and refusal on missing context) across two different models (e.g., a commercial API vs. an open-source model via Groq or Hugging Face Inference API). Log response latency, token usage, and output accuracy in a markdown or CSV table.
+
+### Today's Deliverables
+* **Build Deliverable:** A side-by-side model evaluation script and comparison table showing where commercial and open-source models succeed or fail on identical tasks.
+* **Full-Stack & Linux Exercise (45 mins):** Write a `Dockerfile` for your Day 2 FastAPI RAG service, build the image, and run the container locally. Practice inspecting the running container and system resources from the Linux CLI (`docker ps`, `docker logs -f`, `ps aux | grep python`, `df -h`), then commit and push your completed 3-day repo to GitHub.
+
+### Evening Wind-Down Reading (Low-Stress / No Code)
+* **Architecture & Inspiration:** Skim the abstract, introduction, and conclusion of *Attention Is All You Need*, or browse the *Awesome RAG* GitHub repository to bookmark patterns for your upcoming AI portfolio projects.
