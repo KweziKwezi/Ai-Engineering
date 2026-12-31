@@ -1,0 +1,3 @@
+Query: Who is the most famous musician?
+Answer: There is no single objective answer, but Michael Jackson is often considered the most famous musician worldwide due to his global popularity, influence, and record sales.
+----------------------------------------
